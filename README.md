@@ -40,11 +40,12 @@ This project primarily builds upon a forked version of pdfrw called [pdfrw2](htt
     fillpdfs.print_form_fields('blank.pdf')
     
 ##### write_fillable_pdf
-    write_fillable_pdf(input_pdf_path, output_pdf_path, data_dict, flatten=False)
+    write_fillable_pdf(input_pdf_path, output_pdf_path, data_dict, flatten=False, fontinfo=None)
 - input_pdf_path- path to your pdf you want to alter (including the pdf name could just leave as 'blank.pdf' if the pdf is in your current directory)
 - output_pdf_path- path of where you want your pdf to write to (including the pdf name could just leave as 'new.pdf' to write to current directory)
 - data_dict- dictionary that contains the fields to write to as your key and what to write to it as your value (get this from the get_form_fields function)
 - flatten (default=False)- If True, then the fields will become uneditable when you write to the pdf.
+- fontinfo (default=None)- If None, text fields keep the font defined in the pdf. Pass a default appearance string to change the font of the text fields you write to, e.g. 'Arial 8.00 Tf 0 g' (font name, size, and color).
 ###### For Example:
     data_dict = {'Address1 Text Box': '500 West Main Street',
     'Driving License Check Box': 'Yes',
